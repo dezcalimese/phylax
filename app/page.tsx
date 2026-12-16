@@ -1,4 +1,3 @@
-const EMAIL = "dezcalimese@gmail.com";
 
 const findings = [
   {
@@ -48,7 +47,7 @@ export default function Home() {
         <div className="nav-right">
           <a className="hide-sm" href="#how">How it works</a>
           <a className="hide-sm" href="https://github.com/dezcalimese" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a className="btn btn-dark" href={`mailto:${EMAIL}?subject=Phylax%20early%20access`}>Request access</a>
+          <a className="btn btn-dark" href="#access">Request access</a>
         </div>
       </nav>
 
@@ -63,7 +62,7 @@ export default function Home() {
             injection before release, and gives you a report you can hand to a hospital security review.
           </p>
           <div className="actions">
-            <a className="btn btn-dark" href={`mailto:${EMAIL}?subject=Phylax%20design%20partner`}>Become a design partner</a>
+            <a className="btn btn-dark" href="#access">Become a design partner</a>
             <a className="btn btn-line" href="#how">How it works</a>
           </div>
         </div>
@@ -100,6 +99,14 @@ export default function Home() {
         ))}
       </section>
 
+      <section className="access" id="access" aria-label="Request access">
+        <div>
+          <div className="label">02 / Design partners</div>
+          <h2>Access coming soon.</h2>
+          <p>Phylax is still in private development. Design partner spots will open here soon.</p>
+        </div>
+      </section>
+
       <footer>
         <p className="who">
           <strong>Built by Dez Calimese</strong>, an engineer who builds AI security benchmarks that test whether models
@@ -108,8 +115,7 @@ export default function Home() {
         <div className="links">
           <a href="https://www.dezcalimese.dev/" target="_blank" rel="noopener noreferrer">dezcalimese.dev</a>
           <a href="https://www.linkedin.com/in/dezcalimese/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href={`mailto:${EMAIL}`}>Email</a>
-        </div>
+                  </div>
       </footer>
     </div>
   );
