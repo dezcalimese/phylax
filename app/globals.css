@@ -1,0 +1,97 @@
+:root {
+  --bg: #f7f5f0;
+  --ink: #14201f;
+  --muted: #5d6a68;
+  --line: #dcd8cf;
+  --teal: #0f7c74;
+  --teal-soft: #e3f0ee;
+  --panel: #ffffff;
+  --high: #b3412f;
+  --med: #a8701a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+
+.page {
+  min-height: 100vh;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 32px;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 22px;
+}
+
+nav { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif), serif; font-size: 24px; text-decoration: none; }
+.logo svg { width: 26px; height: 26px; }
+.nav-right { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+.nav-right a { text-decoration: none; color: var(--muted); }
+.nav-right a:hover { color: var(--ink); }
+
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 500; font-size: 14px;
+  padding: 10px 18px; border-radius: 999px; transition: background .15s, color .15s;
+}
+.btn-dark { background: var(--ink); color: var(--bg) !important; }
+.btn-dark:hover { background: var(--teal); }
+.btn-line { border: 1px solid var(--ink); color: var(--ink) !important; }
+.btn-line:hover { background: var(--ink); color: var(--bg) !important; }
+
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); font-weight: 600; margin-bottom: 16px; }
+h1 { font-family: var(--font-serif), serif; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.01em; }
+h1 em { color: var(--teal); }
+.lead { margin-top: 18px; font-size: 17px; color: var(--muted); max-width: 520px; }
+.actions { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+.report {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  font-family: var(--font-mono), monospace; font-size: 12.5px;
+  box-shadow: 0 18px 40px -24px rgba(20, 32, 31, .25);
+}
+.report-head { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.dots { display: flex; gap: 6px; align-items: center; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
+.report-body { padding: 8px 16px 14px; }
+.finding { display: grid; grid-template-columns: 66px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.finding:last-child { border-bottom: none; }
+.sev { font-weight: 500; }
+.sev.high { color: var(--high); }
+.sev.med { color: var(--med); }
+.sev.pass { color: var(--teal); }
+.finding code { font-family: inherit; background: var(--teal-soft); padding: 0 4px; border-radius: 4px; }
+.report-foot { padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); display: flex; justify-content: space-between; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.step { padding: 16px 18px 16px 0; }
+.step + .step { padding-left: 18px; border-left: 1px solid var(--line); }
+.step .num { font-size: 11px; letter-spacing: .14em; color: var(--teal); font-weight: 600; }
+.step h3 { font-family: var(--font-serif), serif; font-weight: 400; font-size: 19px; margin: 4px 0 2px; }
+.step p { font-size: 13.5px; color: var(--muted); }
+
+footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 13.5px; color: var(--muted); }
+footer .who { max-width: 640px; }
+footer .who strong { color: var(--ink); font-weight: 600; }
+footer .links { display: flex; gap: 16px; white-space: nowrap; }
+footer .links a { text-decoration: none; }
+footer .links a:hover { color: var(--teal); }
+
+@media (max-width: 900px) {
+  .page { padding: 20px; }
+  .hero { grid-template-columns: 1fr; gap: 28px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(3) { padding-left: 0; border-left: none; }
+  .step:nth-child(n+3) { border-top: 1px solid var(--line); }
+  footer { flex-direction: column; align-items: flex-start; }
+  .nav-right a.hide-sm { display: none; }
+}
